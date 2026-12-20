@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Portofolio Developer</title>
+<meta name="claude:search" content="Website portofolio gelap bergaya developer dengan judul PORTFOLIO raksasa di atas potret butiran partikel hitam putih. Ada bagian intro dan keahlian, daftar karya berisi link website yang bisa ditambah lewat panel Edit, bagian Play dengan huruf piksel interaktif, dan kontak. Aksen oranye, tipografi lebar tebal.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Tata letak: satu halaman gulir, hitam pekat. Hero tengah (potret partikel + PORTFOLIO raksasa), lalu intro, daftar karya akordeon, Play, kontak. Panel Edit meluncur dari kanan. */
+:root{
+  --ink:#050505; --ink2:#0E0E0E; --line:#262626; --mute:#8A8A8A; --paper:#F2F2F0; --hot:#FF5A1F;
+  --f-disp:'Archivo','Arial Black',Impact,sans-serif;
+  --f-serif:'Instrument Serif','Times New Roman',serif;
+  --f-pix:'Silkscreen','Courier New',monospace;
+  --f-mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--ink)}
+body{background:var(--ink);color:var(--paper);font:400 16px/1.6 var(--f-disp);font-stretch:100%;overflow-x:hidden;
+  padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:60}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto}
+.mono{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.serif{font-family:var(--f-serif);font-style:italic;font-weight:400}
+
+/* loader */
+#loader{position:fixed;inset:0;background:var(--ink);z-index:100;display:grid;place-items:center;text-align:center;cursor:pointer;animation:ldOut .5s ease 3s forwards}
+#loader .dot{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--paper);animation:dot 1s ease forwards}
+#loader .ln{position:absolute;font:800 clamp(2.4rem,11vw,7rem)/1 var(--f-disp);font-stretch:125%;letter-spacing:-.02em;text-transform:uppercase;opacity:0;animation:ldIn .9s ease .9s forwards, ldGone .1s linear 1.8s forwards;padding:0 16px}
+#loader .lp{position:absolute;font:800 clamp(2.4rem,12vw,8rem)/1 var(--f-disp);font-stretch:125%;letter-spacing:-.03em;opacity:0;animation:ldIn .8s ease 1.9s forwards}
+#loader small{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom,0px));font:400 .7rem var(--f-mono);letter-spacing:.14em;color:var(--mute)}
+@keyframes dot{0%{transform:scale(0)}40%{transform:scale(1.4)}100%{transform:scale(1)}}
+@keyframes ldIn{from{opacity:0;transform:translateY(16px) scale(.98);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes ldGone{to{opacity:0}}
+@keyframes ldOut{to{opacity:0;visibility:hidden}}
+
+/* header */
+header.top{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;padding:14px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;background:linear-gradient(var(--ink) 40%,transparent)}
+.brand{font:800 .82rem var(--f-disp);font-stretch:125%;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+nav.main{display:flex;gap:clamp(12px,2.4vw,28px);font:600 .68rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;overflow-x:auto;max-width:100%;scrollbar-width:none}
+nav.main a{text-decoration:none;color:var(--mute);padding:4px 0;white-space:nowrap;border-bottom:1px solid transparent;transition:color .2s}
+nav.main a:hover,nav.main a:focus-visible{color:var(--paper);border-color:var(--hot)}
+@media(max-width:720px){header.top{flex-wrap:wrap}nav.main{order:3;flex:1 0 100%}}
+
+/* hero */
+.hero{position:relative;min-height:min(100svh,880px);height:clamp(560px,100svh,880px);margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));overflow:hidden}
+#dust{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.hero h1{position:absolute;left:0;right:0;bottom:clamp(64px,13vh,120px);margin:0;text-align:center;font:900 clamp(2.9rem,15.4vw,15rem)/.86 var(--f-disp);font-stretch:125%;letter-spacing:-.045em;text-transform:uppercase;pointer-events:none;mix-blend-mode:normal;text-shadow:0 0 40px #000}
+.hero .role{position:absolute;left:max(16px,env(safe-area-inset-left,0px));bottom:clamp(20px,5vh,44px);font-size:1.25rem}
+.hero .role b{display:block;font:600 .68rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:2px;font-style:normal}
+.hero .scroll{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:clamp(20px,5vh,44px)}
+.hero .hint{position:absolute;left:50%;top:calc(88px + env(safe-area-inset-top,0px));transform:translateX(-50%);white-space:nowrap}
+
+/* sections */
+section{padding-block:clamp(72px,12vw,150px);border-top:1px solid var(--line)}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:clamp(28px,5vw,64px)}
+h2.big{margin:0;font:900 clamp(2.6rem,10vw,8rem)/.9 var(--f-disp);font-stretch:125%;letter-spacing:-.04em;text-transform:uppercase;text-wrap:balance}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,96px);align-items:start}
+.intro p{margin:0 0 1em;font-size:clamp(1.05rem,1.7vw,1.35rem);line-height:1.5;max-width:46ch;color:#D8D8D6}
+.intro .tag{font-size:clamp(1.4rem,2.6vw,2rem);color:var(--paper);margin-bottom:24px;line-height:1.15}
+@media(max-width:820px){.intro{grid-template-columns:1fr}}
+.skills{margin-top:clamp(40px,7vw,96px);display:grid;gap:10px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:10px;width:max-content;animation:slide 40s linear infinite}
+.track.rev{animation-direction:reverse;animation-duration:52s}
+.skills:hover .track{animation-play-state:paused}
+.chip{font:600 .72rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);padding:10px 16px;border-radius:999px;white-space:nowrap;color:#CFCFCD}
+.chip:nth-child(5n){border-color:var(--hot);color:var(--hot)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* karya */
+ol.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.row{border-bottom:1px solid var(--line)}
+.rowhead{width:100%;display:grid;grid-template-columns:3.2rem minmax(0,1fr) auto 2rem;gap:12px;align-items:center;text-align:left;background:none;border:0;padding:clamp(16px,2.4vw,28px) 0}
+.rowhead .no{font:400 .8rem var(--f-mono);color:var(--mute)}
+.rowhead .ttl{font:800 clamp(1.1rem,3vw,2.2rem)/1.1 var(--f-disp);font-stretch:112%;text-transform:uppercase;letter-spacing:-.01em;transition:color .2s, transform .3s}
+.rowhead .tg{font:600 .66rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-align:right}
+.rowhead .arr{color:var(--hot);font-size:1.3rem;text-align:right;transition:transform .3s}
+.rowhead:hover .ttl{color:var(--hot);transform:translateX(8px)}
+.row.open .arr{transform:rotate(90deg)}
+.row.open .ttl{color:var(--hot)}
+.rowbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.row.open .rowbody{grid-template-rows:1fr}
+.rowbody>div{overflow:hidden;min-height:0}
+.rowin{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);padding:4px 0 clamp(24px,4vw,44px) 3.2rem}
+@media(max-width:760px){.rowin{grid-template-columns:1fr;padding-left:0}.rowhead{grid-template-columns:2.2rem minmax(0,1fr) 1.5rem}.rowhead .tg{display:none}}
+.cover{position:relative;aspect-ratio:16/10;border:1px solid var(--line);border-radius:6px;overflow:hidden;display:grid;place-items:center;
+  background:radial-gradient(120% 90% at 20% 0%,hsl(var(--h) 90% 55% / .55),transparent 60%),radial-gradient(90% 90% at 100% 100%,hsl(calc(var(--h) + 60) 80% 40% / .5),transparent 60%),#0A0A0A}
+.cover::after{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff3 1px,transparent 1.4px);background-size:8px 8px;mix-blend-mode:overlay}
+.cover span{position:relative;z-index:1;font:700 clamp(2rem,7vw,4.4rem)/1 var(--f-pix);letter-spacing:.04em;text-transform:uppercase;text-shadow:0 2px 0 #000a}
+.cover i{position:absolute;left:12px;top:10px;z-index:2;font:600 .62rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;background:#000a;padding:3px 8px;border-radius:99px;font-style:normal}
+.rowin h3{margin:0 0 10px;font:400 clamp(1.6rem,3vw,2.4rem)/1.05 var(--f-serif);font-style:italic}
+.rowin p{margin:0 0 20px;color:#CFCFCD;max-width:48ch}
+.visit{display:inline-flex;align-items:center;gap:10px;background:var(--paper);color:#0A0A0A;text-decoration:none;font:700 .74rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;padding:13px 20px;border-radius:999px}
+.visit:hover{background:var(--hot)}
+.nolink{display:inline-block;font:600 .72rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;border:1px dashed var(--line);padding:12px 18px;border-radius:999px;color:var(--mute);background:none}
+
+/* play */
+.play{background:#000;text-align:center;position:relative;overflow:hidden}
+.play .mono{display:block;margin-bottom:28px}
+.pix{margin:0;font:700 clamp(2.2rem,10.5vw,8.5rem)/1.04 var(--f-pix);letter-spacing:.02em;text-transform:uppercase;user-select:none;cursor:crosshair}
+.pix .ch{display:inline-block;transition:transform .25s cubic-bezier(.2,1.6,.4,1),color .2s;will-change:transform}
+.pix .ch.hit{color:var(--hot)}
+.play .bar{width:min(220px,50%);height:6px;margin:44px auto 0;background:var(--hot);animation:bar 2.4s steps(8) infinite}
+@keyframes bar{50%{transform:scaleX(.45)}}
+.play p{margin:28px auto 0;color:var(--mute);max-width:44ch}
+
+/* kontak */
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,6vw,96px)}
+@media(max-width:820px){.contact{grid-template-columns:1fr}}
+.contact h2{margin:0 0 18px;font:900 clamp(2.2rem,7vw,5.6rem)/.92 var(--f-disp);font-stretch:125%;letter-spacing:-.035em;text-transform:uppercase}
+.contact h2 em{font:400 1em/.92 var(--f-serif);font-style:italic;color:var(--hot);text-transform:none;letter-spacing:-.01em}
+.contact .lead{color:#CFCFCD;max-width:42ch;margin:0 0 28px}
+dl.info{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+dl.info>div{display:grid;grid-template-columns:7rem minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px 18px;border-top:1px solid var(--line)}
+dl.info>div:first-child{border-top:0}
+dl.info dt{font:600 .66rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+dl.info dd{margin:0;overflow-wrap:anywhere}
+dl.info a{text-decoration:none;border-bottom:1px solid var(--line)}
+dl.info a:hover{border-color:var(--hot);color:var(--hot)}
+.cp{font:600 .64rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);background:none;padding:6px 10px;border-radius:99px}
+.cp:hover{border-color:var(--hot);color:var(--hot)}
+footer{padding:28px 0 calc(28px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--paper);color:#0A0A0A;font:700 .72rem var(--f-mono);letter-spacing:.08em;padding:10px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:.3s;z-index:120}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.track{animation:none!important}}
+</style>
+
+<div id="loader" role="presentation"><span class="dot"></span><div class="ln" id="ldName"></div><div class="lp">PORTFOLIO</div><small>KETUK UNTUK MELEWATI</small></div>
+
+<header class="top">
+  <a class="brand" href="#beranda" id="brand"></a>
+  <nav class="main" aria-label="Navigasi utama">
+    <a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#karya">Karya</a><a href="#play">Play</a><a href="#kontak">Kontak</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="hero" id="beranda">
+    <canvas id="dust" aria-label="Potret butiran partikel, bergerak mengikuti kursor"></canvas>
+    <div class="hint mono" id="hint">Gerakkan kursor di atas potret</div>
+    <h1 id="hName">PORTFOLIO</h1>
+    <div class="role"><b>Peran</b><span class="serif" id="hRole"></span></div>
+    <div class="scroll mono">Gulir ↓</div>
+  </div>
+
+  <section id="tentang">
+    <div class="sec-h"><h2 class="big">Intro</h2><span class="mono" id="loc"></span></div>
+    <div class="intro">
+      <div><div class="tag serif" id="tagline"></div></div>
+      <div id="about"></div>
+    </div>
+    <div class="skills" id="skills" aria-label="Keahlian"></div>
+  </section>
+
+  <section id="karya">
+    <div class="sec-h"><h2 class="big">Karya</h2><span class="mono" id="count"></span></div>
+    <ol class="rows" id="rows"></ol>
+  </section>
+
+  <section class="play" id="play">
+    <span class="mono">Bagian bermain</span>
+    <h2 class="pix" id="pix" aria-label="Rusak kalau bisa. Kode yang jadi.">RUSAKKAN<br>KALAU BISA</h2>
+    <div class="bar" aria-hidden="true"></div>
+    <p>Gerakkan kursor atau sentuh huruf-hurufnya. Website yang rapi tetap berdiri meski dipermainkan.</p>
+  </section>
+
+  <section id="kontak">
+    <div class="contact">
+      <div>
+        <h2>Ayo buat <em>sesuatu</em> yang jalan.</h2>
+        <p class="lead" id="cLead"></p>
+      </div>
+      <dl class="info" id="info"></dl>
+    </div>
+  </section>
+  <footer><span class="mono" id="foot"></span><span class="mono">Dibuat dengan HTML, CSS, dan JavaScript</span></footer>
+</main>
+
+<div id="toast" role="status"></div>
+
+<script>
+/* ===========================================================
+   EDIT DI SINI. Semua isi portofolio ada di blok ini.
+   Simpan file, lalu unggah ulang. Tidak ada yang perlu diubah di bawahnya.
+   =========================================================== */
+window.PORTFOLIO={
+
+  /* ---------- PROFIL ---------- */
+  name:'Nama Anda',                          // tampil di pojok kiri atas dan animasi pembuka
+  role:'Frontend & Web Developer',           // tampil di bawah kiri pada halaman utama
+  tagline:'Saya membangun website yang cepat, rapi, dan benar-benar dipakai orang.',
+  about:'Tulis perkenalan singkat di sini. Ceritakan apa yang Anda kerjakan, teknologi yang Anda suka, dan jenis proyek yang Anda cari.\nGunakan \\n untuk pindah paragraf.',
+  skills:['HTML','CSS','JavaScript','TypeScript','React','Node.js','Tailwind','Git','Figma','REST API','Responsive Design','SEO Dasar'],
+
+  /* ---------- FOTO (opsional) ----------
+     Kosongkan '' untuk siluet. Untuk foto sendiri: taruh file (mis. foto.jpg) di folder yang sama
+     dengan index.html, lalu isi photo:'foto.jpg'. Foto wajah dengan latar polos paling bagus. */
+  photo:'',
+
+  /* ---------- KONTAK ---------- */
+  email:'emailanda@contoh.com',
+  lokasi:'Indonesia, terbuka untuk remote',
+  links:[                                    // baris dengan url kosong tidak ditampilkan
+    {label:'GitHub',    url:''},              // mis. 'https://github.com/usernameanda'
+    {label:'Instagram', url:''},
+    {label:'LinkedIn',  url:''}
+  ],
+
+  /* ---------- KARYA: TEMPEL LINK WEBSITE ANDA DI SINI ----------
+     Satu blok { ... } = satu website. Salin satu blok untuk menambah, hapus satu blok untuk membuang.
+     Urutan di sini = urutan di halaman. Kalau url dikosongkan, tombol "Kunjungi situs" tidak muncul. */
+  projects:[
+    {
+      title:'Website Toko Contoh',
+      tag:'E-commerce',
+      year:'2026',
+      url:'',                                 // mis. 'https://toko-saya.vercel.app'
+      desc:'Ganti dengan satu dua kalimat tentang website ini dan peran Anda di dalamnya.'
+    },
+    {
+      title:'Landing Page Contoh',
+      tag:'Landing page',
+      year:'2026',
+      url:'',
+      desc:'Contoh kedua. Hapus atau ubah sesuai karya Anda.'
+    },
+    {
+      title:'Dashboard Contoh',
+      tag:'Web app',
+      year:'2025',
+      url:'',
+      desc:'Contoh ketiga. Tambahkan sebanyak yang Anda punya.'
+    }
+  ]
+};
+</script>
+<script>
+(function(){
+'use strict';
+var S=window.PORTFOLIO;
+var openIdx=0;
+
+function $(s,r){return (r||document).querySelector(s)}
+function el(tag,attrs){var e=document.createElement(tag);attrs=attrs||{};for(var k in attrs){if(k==='text')e.textContent=attrs[k];else if(k==='class')e.className=attrs[k];else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),attrs[k]);else e.setAttribute(k,attrs[k])}
+  for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c!=null)e.appendChild(typeof c==='string'?document.createTextNode(c):c)}return e}
+function safeUrl(u){u=(u||'').trim();if(!u)return '';if(!/^https?:\/\//i.test(u))u='https://'+u;try{var x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:''}catch(e){return ''}}
+function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
+function initials(s){var w=(s||'?').trim().split(/\s+/);return ((w[0]||'?')[0]+((w[1]||'')[0]||(w[0]||'')[1]||'')).toUpperCase()}
+var toastT;function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){e.classList.remove('on')},1800)}
+function copy(text,ok){var done=function(){toast(ok||'Tersalin')};
+  var fallback=function(){var t=el('textarea',{style:'position:fixed;opacity:0'});t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){toast('Salin manual: tekan lama teks')}t.remove()};
+  try{navigator.clipboard.writeText(text).then(done,fallback)}catch(e){fallback()}}
+
+/* render */
+function render(){
+  var nm=S.name||'Nama Anda';
+  $('#brand').textContent=nm; document.title='Portofolio '+nm;
+  var ln=$('#ldName');if(ln)ln.textContent=nm;
+  $('#hRole').textContent=S.role||'';
+  $('#loc').textContent=S.lokasi||'';
+  $('#tagline').textContent=S.tagline||'';
+  var ab=$('#about');ab.textContent='';(S.about||'').split(/\n+/).forEach(function(p){if(p.trim())ab.appendChild(el('p',{text:p}))});
+  var sk=$('#skills');sk.textContent='';
+  var list=(S.skills||[]).filter(Boolean);
+  if(list.length){[0,1].forEach(function(r){var items=r?list.slice().reverse():list;var tr=el('div',{class:'track'+(r?' rev':'')});
+    for(var rep=0;rep<4;rep++)items.forEach(function(s){tr.appendChild(el('span',{class:'chip',text:s}))});sk.appendChild(tr)})}
+  renderRows();
+  $('#cLead').textContent='Punya proyek, tawaran kerja, atau ide? Kirim kabar lewat kontak di samping. '+(S.lokasi?'Basis saya: '+S.lokasi+'.':'');
+  var info=$('#info');info.textContent='';
+  function row(k,v,href){var dd=el('dd');if(href)dd.appendChild(el('a',{href:href,target:'_blank',rel:'noopener noreferrer',text:v}));else dd.textContent=v;return el('div',{},el('dt',{text:k}),dd)}
+  if(S.email){var r=row('Email',S.email);r.appendChild(el('button',{class:'cp','aria-label':'Salin email',text:'Salin',onclick:function(){copy(S.email,'Email tersalin')}}));info.appendChild(r)}
+  if(S.lokasi)info.appendChild(row('Lokasi',S.lokasi));
+  (S.links||[]).forEach(function(l){var u=safeUrl(l.url);if(l.label&&u)info.appendChild(row(l.label,u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''),u))});
+  $('#foot').textContent='© '+new Date().getFullYear()+' '+nm;
+  Dust.relabel(nm);
+}
+function renderRows(){
+  var ol=$('#rows');ol.textContent='';var P=S.projects||[];
+  $('#count').textContent=P.length+' website';
+  if(!P.length){ol.appendChild(el('li',{class:'row'},el('p',{class:'note',style:'padding:24px 0',text:'Belum ada karya. Tambahkan link website pertama Anda dengan tombol di bawah.'})));return}
+  if(openIdx>=P.length)openIdx=0;
+  P.forEach(function(p,i){
+    var u=safeUrl(p.url),isOpen=i===openIdx;
+    var li=el('li',{class:'row'+(isOpen?' open':'')});
+    var head=el('button',{class:'rowhead','aria-expanded':String(isOpen),onclick:function(){openIdx=(openIdx===i?-1:i);renderRows()}},
+      el('span',{class:'no',text:String(i+1).padStart(2,'0')}),el('span',{class:'ttl',text:p.title||'Tanpa judul'}),el('span',{class:'tg',text:[p.tag,p.year].filter(Boolean).join(' · ')}),el('span',{class:'arr','aria-hidden':'true',text:'→'}));
+    var cover=el('div',{class:'cover',style:'--h:'+hue(p.title||'x'),'aria-hidden':'true'},el('span',{text:initials(p.title)}));
+    var act=u?el('a',{class:'visit',href:u,target:'_blank',rel:'noopener noreferrer',text:'Kunjungi situs ↗'}):el('span',{class:'nolink',text:'Link belum diisi'});
+    var body=el('div',{class:'rowbody'},el('div',{},el('div',{class:'rowin'},cover,el('div',{},el('h3',{text:p.title||''}),el('p',{text:p.desc||''}),act))));
+    li.appendChild(head);li.appendChild(body);ol.appendChild(li);
+  });
+}
+
+/* panel edit */
+/* potret partikel */
+var Dust=(function(){
+  var cv=$('#dust'),ctx=cv.getContext('2d'),W=0,H=0,DPR=1,P=[],mx=-999,my=-999,run=false,vis=true,raf=0;
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var img=null;
+  function size(){var r=cv.getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);W=Math.max(1,r.width);H=Math.max(1,r.height);cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}
+  function rnd(){return Math.random()}
+  function box(){var h=H*0.92,w=Math.min(W*0.96,h*0.86);return {x:(W-w)/2,y:H*0.02,w:w,h:h}}
+  function build(){
+    size();P=[];var b=box(),step=W<640?5:6;
+    if(S.photo){
+      var im=new Image();im.onload=function(){
+        var oc=document.createElement('canvas'),cw=Math.ceil(b.w/step),ch=Math.ceil(b.h/step);oc.width=cw;oc.height=ch;var c=oc.getContext('2d');
+        var s=Math.max(cw/im.width,ch/im.height),dw=im.width*s,dh=im.height*s;c.fillStyle='#000';c.fillRect(0,0,cw,ch);c.drawImage(im,(cw-dw)/2,(ch-dh)*0.25,dw,dh);
+        var d=c.getImageData(0,0,cw,ch).data;P=[];
+        for(var y=0;y<ch;y++)for(var x=0;x<cw;x++){var i=(y*cw+x)*4,l=(d[i]*.299+d[i+1]*.587+d[i+2]*.114)/255;l=Math.max(0,Math.min(1,(l-.28)*1.9));if(l<.1)continue;
+          add(b.x+x*step+rnd()*1.2,b.y+y*step+rnd()*1.2,step*.5*Math.pow(l,.75)+.3)}
+        finish()};
+      im.onerror=function(){S.photo='';build()};im.src=S.photo;return}
+    for(var y=0;y<b.h;y+=step)for(var x=0;x<b.w;x+=step){
+      var u=x/b.w,v=y/b.h,dx=(u-.5),dy=(v-.34),hd=(Math.sqrt(Math.pow(dx/.17,2)+Math.pow(dy/.23,2))-1)*.2;
+      var sh=v>.56?(Math.abs(u-.5)-(.13+(v-.56)*1.05))*1:9; if(v>.56&&Math.abs(u-.5)<.11&&v<.64)sh=Math.min(sh,-.01);
+      var dd=Math.min(hd,sh);
+      var p=dd<0?.92:Math.exp(-dd*(u<.5?11:22))*.55; if(rnd()>p)continue;
+      var light=.5+.5*(1-u)*(1-Math.abs(v-.3)*.9)+(rnd()-.5)*.35;
+      add(b.x+x+rnd()*2,b.y+y+rnd()*2,step*.46*Math.max(.18,Math.min(1,light))*(dd<0?1:.6))}
+    finish()}
+  function add(x,y,r){P.push({hx:x,hy:y,x:x,y:y,vx:0,vy:0,r:r,o:rnd()<.035})}
+  function finish(){
+    // butiran liar di kiri untuk kesan debu yang terurai
+    var b=box(),n=Math.round(P.length*.05);for(var i=0;i<n;i++){var x=b.x-rnd()*b.w*.28+b.w*.1,y=b.y+rnd()*b.h*.7;add(x,y,.5+rnd()*1.1);P[P.length-1].o=rnd()<.06}
+    P.forEach(function(p){p.x=p.hx+(rnd()-.5)*40;p.y=p.hy+(rnd()-.5)*40});
+    if(RM||!run)draw(true);start()}
+  function draw(still){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<P.length;i++){var p=P[i];
+      if(!still){var dx=p.x-mx,dy=p.y-my,d2=dx*dx+dy*dy,R=100;
+        if(d2<R*R){var d=Math.sqrt(d2)||1,f=(1-d/R)*5.5;p.vx+=dx/d*f;p.vy+=dy/d*f}
+        p.vx+=(p.hx-p.x)*.055;p.vy+=(p.hy-p.y)*.055;p.vx*=.86;p.vy*=.86;p.x+=p.vx;p.y+=p.vy}
+      ctx.fillStyle=p.o?'#FF5A1F':'#F2F2F0';ctx.beginPath();ctx.arc(p.x,p.y,Math.max(.35,p.r),0,6.2832);ctx.fill()}
+  }
+  function loop(){if(!vis||RM){run=false;return}draw(false);raf=requestAnimationFrame(loop)}
+  function start(){if(!run&&vis&&!RM){run=true;raf=requestAnimationFrame(loop)}}
+  cv.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;$('#hint').style.opacity=0;start()});
+  cv.addEventListener('pointerleave',function(){mx=my=-999});
+  window.addEventListener('resize',function(){clearTimeout(Dust._t);Dust._t=setTimeout(build,200)});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(en){vis=en[0].isIntersecting;if(vis)start();else run=false}).observe(cv);
+  return {build:build,relabel:function(nm){cv.setAttribute('aria-label','Potret butiran partikel '+nm)},_t:0};
+})();
+
+/* play: huruf piksel */
+(function(){
+  var h=$('#pix'),lines=['RUSAKKAN','KALAU BISA'];h.textContent='';
+  var chs=[];lines.forEach(function(t,li){if(li)h.appendChild(document.createElement('br'));t.split('').forEach(function(c){var s=el('span',{class:'ch','aria-hidden':'true',text:c===' '?'\u00a0':c});h.appendChild(s);chs.push(s)})});
+  var raf=0,px=-999,py=-999;
+  function tick(){raf=0;chs.forEach(function(s){var r=s.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=cx-px,dy=cy-py,d=Math.sqrt(dx*dx+dy*dy);
+    if(d<130){var f=(1-d/130),ang=(dx>0?1:-1)*f*40;s.style.transform='translate('+(dx/d*f*42||0)+'px,'+(dy/d*f*42||0)+'px) rotate('+ang+'deg)';s.classList.add('hit')}else{s.style.transform='';s.classList.remove('hit')}})}
+  function mvf(x,y){px=x;py=y;if(!raf)raf=requestAnimationFrame(tick)}
+  h.addEventListener('pointermove',function(e){mvf(e.clientX,e.clientY)});
+  h.addEventListener('pointerdown',function(e){mvf(e.clientX,e.clientY)});
+  h.addEventListener('pointerleave',function(){mvf(-999,-999)});
+})();
+
+/* loader */
+(function(){
+  var ld=$('#loader'),seen=false;try{seen=sessionStorage.getItem('pf.seen')==='1'}catch(e){}
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function gone(){ld.remove();try{sessionStorage.setItem('pf.seen','1')}catch(e){}}
+  if(seen||RM){ld.remove();return}
+  ld.addEventListener('click',gone);ld.addEventListener('animationend',function(e){if(e.animationName==='ldOut')gone()});
+})();
+
+render();Dust.build();
+document.fonts&&document.fonts.ready&&document.fonts.ready.then(function(){Dust.build()});
+})();
+</script>
+
+</body>
+</html>
